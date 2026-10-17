@@ -30,6 +30,7 @@ in
             charliermarsh.ruff
             catppuccin.catppuccin-vsc
             catppuccin.catppuccin-vsc-icons
+            tomoki1207.pdf
           ]
           ++ (with vscode-marketplace; [
             # Marketplace-only extensions

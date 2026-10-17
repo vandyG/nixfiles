@@ -152,6 +152,13 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDnTp+v7kjcx07xcHGwSzgUYuTR4z5HHzWbL0jpeZcMU isn\vgoel@ISN-9M41QM4"
    ];
 
+  services.xrdp.enable = true;
+  services.xrdp.defaultWindowManager = "${pkgs.gnome-session}/bin/gnome-session"; # gnome wayland session
+  services.gnome.gnome-remote-desktop.enable = true; # needs gnome-remote-desktop backend to work!!
+  services.displayManager.autoLogin.enable = false;
+  services.getty.autologinUser = null;
+  networking.firewall.allowedTCPPorts = [ 3389 ];
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
