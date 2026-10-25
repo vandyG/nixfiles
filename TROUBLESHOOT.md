@@ -388,12 +388,12 @@ In `profiles/base-wsl.nix`, the `programs.bash` block may be commented out. That
 ### Symptoms
 
 - WSL starts in bash instead of fish.
-- VS Code integrated terminal, Windows Terminal, or Alacritty open bash because their profile/default shell still points at bash.
+- VS Code integrated terminal or Windows Terminal open bash because their profile/default shell still points at bash.
 - Bash sessions no longer source `~/.nix-profile/etc/profile.d/nix.sh` from that Home Manager hook.
 
 ### Fixes
 
-Set the terminal app to launch fish directly if you want fish on startup. Alacritty already does this through `modules/alacritty.toml`; VS Code integrated terminal and Windows Terminal need their default profile or shell command updated separately.
+Set the terminal app to launch fish directly if you want fish on startup. VS Code integrated terminal and Windows Terminal need their default profile or shell command updated separately.
 
 If you want the old behavior back inside WSL itself, uncomment the `programs.bash` stanza in `profiles/base-wsl.nix` and re-apply Home Manager so bash can hand off to fish again.
 
@@ -656,7 +656,7 @@ systemd-boot stores copied kernels and initrds on the EFI system partition. On a
 
 ### Fixes
 
-Keep `boot.loader.systemd-boot.configurationLimit` low on this host so future rebuilds only retain a small number of generations.
+Keep `boot.loader.limine.maxGenerations` (the host boots with limine, so `systemd-boot.configurationLimit` has no effect) low on this host so future rebuilds only retain a small number of generations.
 
 If the ESP is already full, free space once by deleting obsolete NixOS boot files from the ESP, then re-run `sudo nixos-rebuild switch --flake .#vandy`. After that, the generation limit keeps the partition from filling up again.
 

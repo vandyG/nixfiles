@@ -8,7 +8,6 @@
 {
   imports = [
     # ../modules/rclone.nix
-    ../modules/alacritty.nix
     # ../modules/appearance.nix
     ../modules/vscode.nix
     ../modules/firefox.nix
@@ -43,18 +42,6 @@
     enable = true;
     settings = {
       default = [ "com.mitchellh.ghostty.desktop" ];
-    };
-  };
-
-  services.remmina = {
-    enable = true;
-    # Automatically associates Remmina with .rdp MIME types
-    addRdpMimeTypeAssoc = true;
-
-    # Manages the background systemd service so it starts minimized in your system tray
-    systemdService = {
-      enable = true;
-      startupFlags = [ "--icon" ];
     };
   };
 }

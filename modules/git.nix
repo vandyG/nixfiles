@@ -28,6 +28,9 @@ in
         pager = "delta";
       };
 
+      # TODO: set gpg.ssh.allowedSignersFile so `git log --show-signature` can
+      # verify SSH signatures, and only enable commit.gpgsign when the signing
+      # key exists (commits fail on machines without ~/.ssh/id_ed25519.pub).
       gpg = {
         format = "ssh";
       };

@@ -3,7 +3,6 @@
 {
   imports = [
     ../modules/rclone.nix
-    ../modules/alacritty.nix
     # ../modules/appearance.nix
   ];
 

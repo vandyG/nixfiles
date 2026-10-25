@@ -67,7 +67,6 @@ in
   home.packages = [
     pkgs.unzip
     pkgs.fuse3
-    pkgs.zoxide
     pkgs.uv
     pkgs.nerd-fonts.jetbrains-mono
     pkgs.gh
@@ -83,8 +82,8 @@ in
   };
 
   home.sessionVariables = {
-    EDITOR = "code";
-    SHELL = "fish";
+    EDITOR = "code --wait";
+    SHELL = lib.getExe config.programs.fish.package;
     NIX_VANDY_PROFILE = selectedProfile;
   };
 

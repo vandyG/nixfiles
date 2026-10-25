@@ -1,10 +1,13 @@
 {
+  config,
+  lib,
   pkgs,
   nix-vscode-extensions,
   ...
 }:
 let
-  vscode-marketplace = nix-vscode-extensions.extensions.${pkgs.system}.vscode-marketplace;
+  vscode-marketplace =
+    nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
 in
 {
   programs.vscode = {
@@ -42,12 +45,8 @@ in
         userMcp = {
           servers = {
             "nixos" = {
-              "command" = "nix";
-              "args" = [
-                "run"
-                "github:utensils/mcp-nixos"
-                "--"
-              ];
+              # Use the pinned package from home.packages instead of fetching on every start.
+              "command" = lib.getExe pkgs.mcp-nixos;
             };
           };
         };
@@ -56,7 +55,7 @@ in
           "workbench.colorTheme" = "Catppuccin Mocha";
           "terminal.integrated.fontFamily" = "JetBrainsMono NF";
           "ruff.enable" = true;
-          "ruff.configuration" = "/home/vandy/work/.vscode/ruff.toml";
+          "ruff.configuration" = "${config.home.homeDirectory}/work/.vscode/ruff.toml";
           "notebook.editorOptionsCustomizations" = {
             "editor.tabSize" = 4;
             "editor.indentSize" = 4;
@@ -87,7 +86,7 @@ in
                 ];
               };
               "nixpkgs" = {
-                "expr" = "import <nixpkgs> { }";
+                "expr" = "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }";
               };
               "options" = {
                 "nixos" = {

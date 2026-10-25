@@ -8,14 +8,14 @@ Key notes
 - Platform-specific behavior now lives in `profiles/` and is selected by profile name instead of long-lived Git branches.
 - Supported profiles: `nixos`, `ubuntu`, `wsl`, `wsl_work`.
 - The `wsl_work` profile targets the `vgoel` Linux account; the other profiles target `vandy`.
-- In WSL, `profiles/base-wsl.nix` now leaves bash as the default shell. Launch fish from the terminal app profile instead; Alacritty already does this, while VS Code integrated terminal and Windows Terminal need their default shell/profile pointed at fish.
+- In WSL, `profiles/base-wsl.nix` now leaves bash as the default shell. Launch fish from the terminal app profile instead; VS Code integrated terminal and Windows Terminal need their default shell/profile pointed at fish.
 - Windows Terminal splits shared appearance data into `modules/templates/windows-terminal/appearance.json` and keeps machine-specific profiles in `modules/templates/windows-terminal/settings.json`; its Ubuntu profile starts `fish` through WSL so the terminal opens in the right shell.
 - GitHub HTTPS remotes are rewritten to SSH by default (`https://github.com/...` becomes `git@github.com:...`) so `git push` does not prompt for a username/password.
 - A reusable `nix-vandy` helper is included; it scaffolds `.envrc`, `shell.nix`, and a per-project VS Code `.code-workspace` file for `direnv` projects and can also copy a Firefox `user.js` template into a profile directory.
 - `nix-vandy syncbranches` automates this repo's fetch/rebase/push workflow for all local branches that track `origin/*`.
 - Per-project Git identity is set with the direnv `git_identity "<name>" "<email>" [signing-key]` helper (defined in `modules/shells.nix`). Call it from a project's `.envrc`; it overrides `user.name`/`user.email` and SSH-signs commits and tags via Git's `GIT_CONFIG_*` env vars, leaving the global identity in `git.nix` as the default. `gh` (GitHub CLI) auth is unaffected and stays on the personal account.
 - Fish completions for `nix-vandy` are managed declaratively through Home Manager's `programs.fish.completions` and `programs.fish.functions` options, with file completions disabled by default and directory completion enabled only for `initff`.
-- `wscode <drive-letter> [path]` opens a directory in VS Code via Windows PowerShell (`powershell.exe -Command "code <drive>:\<path>"`). Useful in WSL when a distro root is mapped to a Windows drive letter (e.g. `Z:`). Defaults to the current directory if no path is given. Tab-completes drive letters and directory paths.
+- `wscode <drive-letter> [path]` (WSL profiles only, defined in `profiles/base-wsl.nix` along with the `ptw-*` PowerToys abbreviations) opens a directory in VS Code via Windows PowerShell (`powershell.exe -Command "code <drive>:\<path>"`). Useful in WSL when a distro root is mapped to a Windows drive letter (e.g. `Z:`). Defaults to the current directory if no path is given. Tab-completes drive letters and directory paths.
 - `targets.genericLinux.enable` is set to `true` in the `ubuntu` and `wsl`/`wsl_work` profiles. It is intentionally absent from the `nixos` profile — NixOS handles `XDG_DATA_DIRS`, fontconfig, and locale natively and enabling it there would conflict.
 
 Firefox
@@ -32,7 +32,7 @@ Repository layout
 - `modules/` — miscellaneous Nix modules split by purpose:
 	- `git.nix` — Git-related settings and helpers.
 	- `rclone.nix` — Rclone-related helpers and service definitions.
-	- `alacritty.nix` — Alacritty configuration used by the Ubuntu profile; its terminal profile launches fish directly.
+	- `alacritty.nix` — Alacritty configuration; currently not imported by any profile.
 	- `appearance.nix` — optional GNOME/GTK appearance helpers used by the Ubuntu profile.
 	- `shells.nix` — shell configuration (fish, bash, etc.), environment settings, and the direnv `stdlib` `git_identity` helper for per-project Git identity and SSH signing.
 	- `starship.nix` — Starship prompt configuration with a shared base config merged with a selectable theme. To switch Catppuccin flavour, set `catppuccinFlavour` to one of `mocha`, `frappe`, `macchiato`, or `latte`. To switch to a different theme entirely, change `theme = themes.catppuccin` to `theme = themes.gruvbox_dark`.
@@ -43,8 +43,8 @@ Repository layout
 	- `copilot/skills/` — locally owned skills (`powerbi-modeling`, `powerbi-sql`). Each is a directory containing a `SKILL.md` and optional supporting files. External skills (e.g. `kepano/obsidian-skills`) are pinned as flake inputs and referenced in `sources.nix` — do not copy them here.
 	- `copilot/instructions/` — locally owned Copilot instruction files (for example, `conventional-commits.instructions.md`) that are deployed to the Copilot config directory during `home-manager switch`.
 - `profiles/` — profile selectors that layer platform-specific modules and overrides on top of the shared configuration.
-- `profiles/base-wsl.nix` — shared WSL base profile bits; the `programs.bash` stanza is currently commented out, so bash remains the default shell and any fish startup needs to come from the terminal app profile.
-- `profiles/nixos.nix` — NixOS profile; imports rclone, alacritty, and appearance modules but does NOT set `targets.genericLinux.enable` (NixOS handles this natively).
+- `profiles/base-wsl.nix` — shared WSL base profile bits, including the WSL-only `wscode` fish function and `ptw-*` abbreviations; the `programs.bash` stanza is currently commented out, so bash remains the default shell and any fish startup needs to come from the terminal app profile.
+- `profiles/nixos.nix` — NixOS profile; imports the vscode, firefox, ghostty, and stylix modules but does NOT set `targets.genericLinux.enable` (NixOS handles this natively).
 - `modules/templates/direnv-shell/` — source templates used by `nix-vandy initshell` to create `.envrc`, `shell.nix`, and a VS Code workspace file.
 - `modules/templates/firefox/` — Firefox customization assets, including the bundled Catppuccin theme and userstyle import data.
 - `modules/templates/windows-terminal/` — Windows Terminal configuration assets, including a shared appearance fragment and a machine-specific settings template with a WSL profile that launches fish directly.
@@ -88,7 +88,7 @@ How to use
 	NIX_VANDY_PROFILE=wsl home-manager switch -f ~/nixfiles/home.nix
 	```
 
-	 - If you are using WSL, set VS Code integrated terminal, Windows Terminal, or Alacritty to start fish directly; this repo no longer auto-switches bash into fish for you.
+	 - If you are using WSL, set VS Code integrated terminal or Windows Terminal to start fish directly; this repo no longer auto-switches bash into fish for you.
 
 4. After applying, use `nix-vandy initshell [--force]` inside any directory to drop in a ready-to-use `.envrc`, `shell.nix`, and `<dirname>.code-workspace` file. The generated workspace file applies the same Nix language server and formatter settings used in this repo.
 
