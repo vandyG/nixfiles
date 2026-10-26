@@ -44,10 +44,11 @@ in
           ]);
         userMcp = {
           servers = {
-            "nixos" = {
-              # Use the pinned package from home.packages instead of fetching on every start.
-              "command" = lib.getExe pkgs.mcp-nixos;
-            };
+            # Disabled: mcp-nixos depends on fastmcp-slim, which nixpkgs marks broken with mcp >= 2.
+            # "nixos" = {
+            #   # Use the pinned package from home.packages instead of fetching on every start.
+            #   "command" = lib.getExe pkgs.mcp-nixos;
+            # };
           };
         };
         userSettings = {

@@ -72,7 +72,7 @@ in
     pkgs.gh
     pkgs.nixfmt
     pkgs.nixd
-    pkgs.mcp-nixos
+    # pkgs.mcp-nixos
     pkgs.defuddle
   ];
 
