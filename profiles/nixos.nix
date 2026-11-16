@@ -30,6 +30,8 @@
     pkgs.ente-cli
     pkgs.signal-desktop
     pkgs.gnomeExtensions.caffeine
+    pkgs.prismlauncher
+    (pkgs.callPackage ../pkgs/nuvio-desktop/package.nix { })
   ];
 
   dconf.settings = {
