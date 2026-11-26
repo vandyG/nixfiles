@@ -18,11 +18,11 @@
     # powerbi-sql      = ./skills/powerbi-sql;
 
     # kepano/obsidian-skills
-    defuddle         = "${obsidian-skills}/skills/defuddle";
-    json-canvas      = "${obsidian-skills}/skills/json-canvas";
-    obsidian-bases   = "${obsidian-skills}/skills/obsidian-bases";
-    obsidian-cli     = "${obsidian-skills}/skills/obsidian-cli";
-    obsidian-markdown = "${obsidian-skills}/skills/obsidian-markdown";
+    defuddle         = "${obsidian-skills}/plugins/obsidian/skills/defuddle";
+    json-canvas      = "${obsidian-skills}/plugins/obsidian/skills/json-canvas";
+    obsidian-bases   = "${obsidian-skills}/plugins/obsidian/skills/obsidian-bases";
+    obsidian-cli     = "${obsidian-skills}/plugins/obsidian/skills/obsidian-cli";
+    obsidian-markdown = "${obsidian-skills}/plugins/obsidian/skills/obsidian-markdown";
   };
 
   # -------------------------------------------------------------------------
