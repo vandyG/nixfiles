@@ -28,6 +28,7 @@
     pkgs.libreoffice
     pkgs.openssl
     pkgs.ente-cli
+    pkgs.ente-auth
     pkgs.signal-desktop
     pkgs.gnomeExtensions.caffeine
     pkgs.prismlauncher
