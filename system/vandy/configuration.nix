@@ -124,6 +124,17 @@
     gnomeExtensions.valent
   ];
 
+  # Nautilus "Open in Terminal" ignores xdg-terminal-exec; this extension
+  # adds an entry that launches the chosen terminal. Must be system-level
+  # so Nautilus finds the extension.
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "ghostty";
+  };
+
+  # Drop GNOME Console so its "Open in Console" entry doesn't duplicate this.
+  environment.gnome.excludePackages = [ pkgs.gnome-console ];
+
   programs.kdeconnect = {
     enable = true;
     package = pkgs.valent;
