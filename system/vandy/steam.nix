@@ -10,10 +10,4 @@
       capSysNice = false;
     };
   };
-
-  home.file.".local/share/Steam/steam_dev.cfg".text = ''
-    unShaderBackgroundProcessingThreads 12
-    @ShaderBackgroundProcessingThreads 12
-  '';
-
 }
