@@ -12,7 +12,13 @@
   freetype,
   libGL,
   libglvnd,
-  xorg,
+  libx11,
+  libxext,
+  libxi,
+  libxrender,
+  libxtst,
+  libxcomposite,
+  libxxf86vm,
   zlib,
   mpv-unwrapped,
   webkitgtk_4_1,
@@ -41,13 +47,13 @@ let
     webkitgtk_4_1
     gtk3
     glib
-    xorg.libX11
-    xorg.libXext
-    xorg.libXi
-    xorg.libXrender
-    xorg.libXtst
-    xorg.libXcomposite
-    xorg.libXxf86vm
+    libx11
+    libxext
+    libxi
+    libxrender
+    libxtst
+    libxcomposite
+    libxxf86vm
   ];
   gstPlugins = with gst_all_1; [
     gstreamer
@@ -58,11 +64,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nuvio-desktop";
-  version = "0.1.36-alpha";
+  version = "0.1.39-alpha";
 
   src = fetchurl {
     url = "https://github.com/NuvioMedia/NuvioDesktop/releases/download/${finalAttrs.version}/Nuvio-Linux-x86_64-${finalAttrs.version}.deb";
-    hash = "sha256-zMBTe5yU9E02oTw9UQtlpIfUdzGoPyLY3JigcvlZG/I=";
+    hash = "sha256-58BuPqCvcETXURFUonBdC9WiFsj2xTy2df7CcPEQ+Wk=";
   };
 
   nativeBuildInputs = [
