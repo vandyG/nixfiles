@@ -22,7 +22,7 @@
   home.packages = [
     pkgs.sassc
     pkgs.gnome-themes-extra
-    pkgs.stremio-linux-shell
+    # pkgs.stremio-linux-shell
     pkgs.gnomeExtensions.rounded-window-corners-reborn
     pkgs.discord
     pkgs.libreoffice
