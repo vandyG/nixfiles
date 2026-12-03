@@ -64,11 +64,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nuvio-desktop";
-  version = "0.1.39-alpha";
+  version = "0.1.41-alpha";
 
   src = fetchurl {
     url = "https://github.com/NuvioMedia/NuvioDesktop/releases/download/${finalAttrs.version}/Nuvio-Linux-x86_64-${finalAttrs.version}.deb";
-    hash = "sha256-58BuPqCvcETXURFUonBdC9WiFsj2xTy2df7CcPEQ+Wk=";
+    hash = "sha256-4EMikjwjOSW0ALxyu1+xJZ8zSQpa/meVsJgQuWO7sF4=";
   };
 
   nativeBuildInputs = [
