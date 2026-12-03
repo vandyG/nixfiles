@@ -460,13 +460,15 @@ DP Alt Mode was never negotiated (the Billboard device is what USB-C exposes whe
 
 An occasional `ucsi_acpi USBC000:00: error -ETIMEDOUT: PPM init failed` at boot only hides `/sys/class/typec` for that boot; it is not the root cause.
 
+Confirmed again on 2026-12-03 (kernel 7.3.5, BIOS GA403UV.311) on the USB4 port (`usb7`/`usb8`, xHCI `67:00.4`): the partner shows `supports_usb_power_delivery: no` and the port's `power_operation_mode` is `default`, so no PD contract (and therefore no DP alt mode) is ever made. The monitor's USB side runs at USB 2.0 only, with the DisplayLink device and the Billboard device. With no DP sink, the amdgpu `DP-*` connectors stay `disconnected` and GNOME has nothing to show. The ZenScreen message ("please install the latest driver") refers to the DisplayLink driver.
+
 ### Fix
 
-[system/vandy/configuration.nix](system/vandy/configuration.nix) enables the `displaylink` video driver (DisplayLink Manager + `evdi` kernel module). The driver is unfree and must be added to the Nix store manually after accepting the EULA at https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-62:
+[system/vandy/hardware/nvidia.nix](system/vandy/hardware/nvidia.nix) enables the `displaylink` video driver (DisplayLink Manager + `evdi` kernel module) and starts `dlm.service` at boot (needed on GNOME Wayland). The driver is unfree and must be added to the Nix store manually after accepting the EULA. Download "DisplayLink USB Graphics Software for Ubuntu 6.3" from https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu, then:
 
 ```bash
-mv ~/Downloads/"DisplayLink USB Graphics Software for Ubuntu6.2-EXE.zip" ~/Downloads/displaylink-620.zip
-nix-prefetch-url file://$HOME/Downloads/displaylink-620.zip
+mv ~/Downloads/"DisplayLink USB Graphics Software for Ubuntu6.3-EXE.zip" ~/Downloads/displaylink-630.zip
+nix-prefetch-url file://$HOME/Downloads/displaylink-630.zip
 sudo nixos-rebuild switch --flake .#vandy
 ```
 
