@@ -159,7 +159,7 @@
   };
 
   users.users.vandy.openssh.authorizedKeys.keys = [ 
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDnTp+v7kjcx07xcHGwSzgUYuTR4z5HHzWbL0jpeZcMU isn\vgoel@ISN-9M41QM4"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDnTp+v7kjcx07xcHGwSzgUYuTR4z5HHzWbL0jpeZcMU"
    ];
 
   # Some programs need SUID wrappers, can be configured further or are
