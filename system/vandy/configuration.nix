@@ -121,6 +121,7 @@
     sbctl
     valent
     gnomeExtensions.valent
+    displaylink
   ];
 
   # Nautilus "Open in Terminal" ignores xdg-terminal-exec; this extension

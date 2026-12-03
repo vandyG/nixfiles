@@ -480,6 +480,8 @@ lsmod | grep evdi
 grep -H . /sys/class/drm/card*-DVI-I-*/status
 ```
 
+If `card*-DVI-I-1` is `connected` but the screen stays blank and `journalctl --user -b | grep gnome-shell` shows `Page flip failed: drmModeAtomicCommit: Invalid argument`, you have hit the Mutter 51.0/51.1 + evdi bug: mutter picks a 10-bit (AR30) buffer that evdi accepts but its planes reject, so every frame fails ([evdi#597](https://github.com/DisplayLink/evdi/issues/597), [evdi#610](https://github.com/DisplayLink/evdi/issues/610)). `MUTTER_DEBUG_FORCE_KMS_MODE=simple` does not fix it; the error only changes to `no mode set available`. `nvidia.nix` sets `MUTTER_DEBUG_USE_FBOS=0`, the workaround reported for stock evdi 1.15.1 + mutter 51.1. Log out and back in (or reboot) after the rebuild so gnome-shell picks it up; check with `tr '\0' '\n' < /proc/$(pgrep -x gnome-shell)/environ | grep MUTTER`. Mutter 51.2 fixes the bug; once nixpkgs has it (`nix eval --raw nixpkgs#mutter.version`), remove the variable.
+
 If nixpkgs bumps the DisplayLink version, the rebuild fails with a `requireFile` message naming the new zip; repeat the download with that name.
 
 To use real DP Alt Mode instead, test the monitor on Windows or another machine with the bundled USB-C cable; if it works there, try a BIOS update and a different full-featured USB-C (DP-capable) cable on Linux.
