@@ -23,8 +23,7 @@
   boot.loader.limine.secureBoot.enable = true;
   boot.loader.limine.style.wallpapers = [ ../../modules/templates/minimalist-black-hole.png ];
   # boot.loader.systemd-boot.enable = true;
-  # Shared ESP is very small on this triple-boot machine.
-  boot.loader.limine.maxGenerations = 2;
+  boot.loader.limine.maxGenerations = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
